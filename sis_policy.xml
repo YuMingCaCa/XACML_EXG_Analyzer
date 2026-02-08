@@ -1,41 +1,41 @@
 <PolicySet PolicySetId="SIS-University-Portal" PolicyCombiningAlgId="permit-overrides">
-    <!-- ACADEMIC UNIT (10 Rules) -->
-    <PolicySet PolicySetId="Academic-Records" PolicyCombiningAlgId="deny-overrides">
-        <Policy PolicyId="Faculty-Management" RuleCombiningAlgId="permit-overrides">
-            <Target><Match AttributeId="role" Value="professor"/></Target>
-            <Rule RuleId="R1-Submit-Final-Grade" Effect="Permit"/>
-            <Rule RuleId="R2-Modify-Course-Material" Effect="Permit"/>
-            <Rule RuleId="R3-Attendance-Check" Effect="Permit"/>
-            <Rule RuleId="R4-View-Student-Profile" Effect="Permit"/>
-            <Rule RuleId="R5-Deny-Global-Admin" Effect="Deny"><Target><Match AttributeId="action" Value="delete-user"/></Target></Rule>
-        </Policy>
-        <Policy PolicyId="Student-Self-Service" RuleCombiningAlgId="permit-overrides">
-            <Target><Match AttributeId="role" Value="student"/></Target>
-            <Rule RuleId="R6-View-Personal-Grades" Effect="Permit"><Condition><AttributeValue>self-record</AttributeValue></Condition></Rule>
-            <Rule RuleId="R7-Register-Modules" Effect="Permit"/>
-            <Rule RuleId="R8-Request-Transcript" Effect="Permit"/>
-            <Rule RuleId="R9-Deny-Grade-Edit" Effect="Deny"><Target><Match AttributeId="action" Value="edit-grade"/></Target></Rule>
-            <Rule RuleId="R10-Deny-Finance-Modify" Effect="Deny"><Target><Match AttributeId="resource" Value="finance"/></Target></Rule>
-        </Policy>
-    </PolicySet>
+    <!-- Policy 1: Faculty (5 Rules) -->
+    <Policy PolicyId="Faculty-Management" RuleCombiningAlgId="permit-overrides">
+        <Target><Match AttributeId="role" Value="professor"/></Target>
+        <Rule RuleId="R1" Effect="Permit"/>
+        <Rule RuleId="R2" Effect="Permit"/>
+        <Rule RuleId="R3" Effect="Permit"/>
+        <Rule RuleId="R4" Effect="Permit"/>
+        <Rule RuleId="R5" Effect="Deny"><Target><Match AttributeId="action" Value="delete-user"/></Target></Rule>
+    </Policy>
 
-    <!-- OPERATIONS & SERVICES (10 Rules) -->
-    <PolicySet PolicySetId="Campus-Services" PolicyCombiningAlgId="permit-overrides">
-        <Policy PolicyId="Library-System" RuleCombiningAlgId="deny-overrides">
-            <Target><Match AttributeId="dept" Value="library"/></Target>
-            <Rule RuleId="R11-Librarian-Catalog" Effect="Permit"><Target><Match AttributeId="role" Value="librarian"/></Target></Rule>
-            <Rule RuleId="R12-Borrow-Book" Effect="Permit"><Condition><AttributeValue>active-membership</AttributeValue></Condition></Rule>
-            <Rule RuleId="R13-Deny-Overdue-Borrow" Effect="Deny"><Condition><AttributeValue>overdue</AttributeValue></Condition></Rule>
-            <Rule RuleId="R14-Digital-Access" Effect="Permit"/>
-            <Rule RuleId="R15-Reserve-Room" Effect="Permit"/>
-        </Policy>
-        <Policy PolicyId="General-Admissions" RuleCombiningAlgId="permit-overrides">
-            <Target><Match AttributeId="role" Value="registrar"/></Target>
-            <Rule RuleId="R16-Approve-Application" Effect="Permit"/>
-            <Rule RuleId="R17-Create-Student-ID" Effect="Permit"/>
-            <Rule RuleId="R18-Scholarship-Assign" Effect="Permit"/>
-            <Rule RuleId="R19-Deny-System-Config" Effect="Deny"/>
-            <Rule RuleId="R20-Alumni-Directory-Read" Effect="Permit"><Target><Match AttributeId="role" Value="alumni"/></Target></Rule>
-        </Policy>
-    </PolicySet>
+    <!-- Policy 2: Student Services (5 Rules) -->
+    <Policy PolicyId="Student-Self-Service" RuleCombiningAlgId="permit-overrides">
+        <Target><Match AttributeId="role" Value="student"/></Target>
+        <Rule RuleId="R6" Effect="Permit"><Condition><AttributeValue>self-record</AttributeValue></Condition></Rule>
+        <Rule RuleId="R7" Effect="Permit"/>
+        <Rule RuleId="R8" Effect="Permit"/>
+        <Rule RuleId="R9" Effect="Deny"><Target><Match AttributeId="action" Value="edit-grade"/></Target></Rule>
+        <Rule RuleId="R10" Effect="Deny"><Target><Match AttributeId="resource" Value="finance"/></Target></Rule>
+    </Policy>
+
+    <!-- Policy 3: Library (5 Rules) -->
+    <Policy PolicyId="Library-Policy" RuleCombiningAlgId="deny-overrides">
+        <Target><Match AttributeId="dept" Value="library"/></Target>
+        <Rule RuleId="R11" Effect="Permit"><Target><Match AttributeId="role" Value="librarian"/></Target></Rule>
+        <Rule RuleId="R12" Effect="Permit"/>
+        <Rule RuleId="R13" Effect="Deny"><Condition><AttributeValue>overdue</AttributeValue></Condition></Rule>
+        <Rule RuleId="R14" Effect="Permit"/>
+        <Rule RuleId="R15" Effect="Permit"/>
+    </Policy>
+
+    <!-- Policy 4: Admissions (5 Rules) -->
+    <Policy PolicyId="Admissions-Policy" RuleCombiningAlgId="permit-overrides">
+        <Target><Match AttributeId="role" Value="registrar"/></Target>
+        <Rule RuleId="R16" Effect="Permit"/>
+        <Rule RuleId="R17" Effect="Permit"/>
+        <Rule RuleId="R18" Effect="Permit"/>
+        <Rule RuleId="R19" Effect="Deny"/>
+        <Rule RuleId="R20" Effect="Permit"><Target><Match AttributeId="role" Value="alumni"/></Target></Rule>
+    </Policy>
 </PolicySet>

@@ -1,57 +1,45 @@
-<PolicySet PolicySetId="FMS-Enterprise-Storage-Root" PolicyCombiningAlgId="deny-overrides">
-    <!-- FINANCE SECTOR (10 Rules) -->
-    <PolicySet PolicySetId="Finance-Sector" PolicyCombiningAlgId="permit-overrides">
+<PolicySet PolicySetId="FMS-Global-Corporate-Security" PolicyCombiningAlgId="deny-overrides">
+    <!-- Policy 1: Finance (10 Rules) -->
+    <Policy PolicyId="Finance-Management-Policy" RuleCombiningAlgId="permit-overrides">
         <Target><Match AttributeId="zone" Value="finance"/></Target>
-        <Policy PolicyId="Accounting-Data" RuleCombiningAlgId="deny-overrides">
-            <Rule RuleId="R1-CFO-Full" Effect="Permit"><Target><Match AttributeId="role" Value="cfo"/></Target></Rule>
-            <Rule RuleId="R2-Accountant-Read" Effect="Permit"><Target><Match AttributeId="role" Value="accountant"/><Match AttributeId="action" Value="read"/></Target></Rule>
-            <Rule RuleId="R3-Accountant-Write" Effect="Permit"><Target><Match AttributeId="role" Value="accountant"/><Match AttributeId="action" Value="write"/></Target></Rule>
-            <Rule RuleId="R4-Auditor-Read" Effect="Permit"><Target><Match AttributeId="role" Value="auditor"/><Match AttributeId="action" Value="read"/></Target></Rule>
-            <Rule RuleId="R5-Deny-External-Finance" Effect="Deny"><Target><Match AttributeId="origin" Value="external"/></Target></Rule>
-        </Policy>
-        <Policy PolicyId="Payroll-Management" RuleCombiningAlgId="permit-overrides">
-            <Rule RuleId="R6-HR-Manager-View" Effect="Permit"><Target><Match AttributeId="role" Value="hr-manager"/></Target></Rule>
-            <Rule RuleId="R7-Staff-Self-View" Effect="Permit"><Condition><AttributeValue>own-payroll</AttributeValue></Condition></Rule>
-            <Rule RuleId="R8-Bank-Service-Sync" Effect="Permit"><Target><Match AttributeId="role" Value="bank-api"/></Target></Rule>
-            <Rule RuleId="R9-Deny-Salary-Edit" Effect="Deny"><Target><Match AttributeId="action" Value="edit-salary"/><Match AttributeId="role" Value="staff"/></Target></Rule>
-            <Rule RuleId="R10-Global-Finance-Lock" Effect="Deny"><Condition><AttributeValue>locked-period</AttributeValue></Condition></Rule>
-        </Policy>
-    </PolicySet>
+        <Rule RuleId="R1" Effect="Permit"><Target><Match AttributeId="role" Value="cfo"/></Target></Rule>
+        <Rule RuleId="R2" Effect="Permit"><Target><Match AttributeId="role" Value="accountant"/><Match AttributeId="action" Value="read"/></Target></Rule>
+        <Rule RuleId="R3" Effect="Permit"><Target><Match AttributeId="role" Value="accountant"/><Match AttributeId="action" Value="write"/></Target></Rule>
+        <Rule RuleId="R4" Effect="Permit"><Target><Match AttributeId="role" Value="auditor"/></Target></Rule>
+        <Rule RuleId="R5" Effect="Deny"><Target><Match AttributeId="origin" Value="external"/></Target></Rule>
+        <Rule RuleId="R6" Effect="Permit"><Target><Match AttributeId="role" Value="hr-manager"/></Target></Rule>
+        <Rule RuleId="R7" Effect="Permit"><Condition><AttributeValue>own-payroll</AttributeValue></Condition></Rule>
+        <Rule RuleId="R8" Effect="Permit"><Target><Match AttributeId="role" Value="bank-api"/></Target></Rule>
+        <Rule RuleId="R9" Effect="Deny"><Target><Match AttributeId="action" Value="edit-salary"/></Target></Rule>
+        <Rule RuleId="R10" Effect="Deny"><Condition><AttributeValue>locked-period</AttributeValue></Condition></Rule>
+    </Policy>
 
-    <!-- ENGINEERING & IT (10 Rules) -->
-    <PolicySet PolicySetId="Engineering-Sector" PolicyCombiningAlgId="deny-overrides">
+    <!-- Policy 2: Engineering (10 Rules) -->
+    <Policy PolicyId="Engineering-Repo-Policy" RuleCombiningAlgId="permit-overrides">
         <Target><Match AttributeId="zone" Value="engineering"/></Target>
-        <Policy PolicyId="Source-Code-Repo" RuleCombiningAlgId="permit-overrides">
-            <Rule RuleId="R11-Dev-Push" Effect="Permit"><Target><Match AttributeId="role" Value="developer"/><Match AttributeId="action" Value="push"/></Target></Rule>
-            <Rule RuleId="R12-Dev-Pull" Effect="Permit"><Target><Match AttributeId="role" Value="developer"/><Match AttributeId="action" Value="pull"/></Target></Rule>
-            <Rule RuleId="R13-Lead-Approve" Effect="Permit"><Target><Match AttributeId="role" Value="tech-lead"/></Target></Rule>
-            <Rule RuleId="R14-Guest-ReadOnly" Effect="Permit"><Target><Match AttributeId="role" Value="guest"/><Match AttributeId="action" Value="read"/></Target></Rule>
-            <Rule RuleId="R15-Deny-Delete-Master" Effect="Deny"><Condition><AttributeValue>master-branch</AttributeValue></Condition></Rule>
-        </Policy>
-        <Policy PolicyId="Infrastructure-Control" RuleCombiningAlgId="deny-overrides">
-            <Rule RuleId="R16-Admin-Console" Effect="Permit"><Target><Match AttributeId="role" Value="admin"/></Target></Rule>
-            <Rule RuleId="R17-Operator-Monitor" Effect="Permit"><Target><Match AttributeId="role" Value="operator"/></Target></Rule>
-            <Rule RuleId="R18-Bot-Log-Collection" Effect="Permit"><Target><Match AttributeId="role" Value="logging-bot"/></Target></Rule>
-            <Rule RuleId="R19-Deny-System-Shutdown" Effect="Deny"><Condition><AttributeValue>peak-hours</AttributeValue></Condition></Rule>
-            <Rule RuleId="R20-Emergency-Override" Effect="Permit"><Target><Match AttributeId="mode" Value="emergency"/></Target></Rule>
-        </Policy>
-    </PolicySet>
+        <Rule RuleId="R11" Effect="Permit"><Target><Match AttributeId="role" Value="developer"/><Match AttributeId="action" Value="push"/></Target></Rule>
+        <Rule RuleId="R12" Effect="Permit"><Target><Match AttributeId="role" Value="developer"/><Match AttributeId="action" Value="pull"/></Target></Rule>
+        <Rule RuleId="R13" Effect="Permit"><Target><Match AttributeId="role" Value="tech-lead"/></Target></Rule>
+        <Rule RuleId="R14" Effect="Permit"><Target><Match AttributeId="role" Value="guest"/><Match AttributeId="action" Value="read"/></Target></Rule>
+        <Rule RuleId="R15" Effect="Deny"><Condition><AttributeValue>master-branch</AttributeValue></Condition></Rule>
+        <Rule RuleId="R16" Effect="Permit"><Target><Match AttributeId="role" Value="admin"/></Target></Rule>
+        <Rule RuleId="R17" Effect="Permit"><Target><Match AttributeId="role" Value="operator"/></Target></Rule>
+        <Rule RuleId="R18" Effect="Permit"><Target><Match AttributeId="role" Value="logging-bot"/></Target></Rule>
+        <Rule RuleId="R19" Effect="Deny"><Condition><AttributeValue>peak-hours</AttributeValue></Condition></Rule>
+        <Rule RuleId="R20" Effect="Permit"><Target><Match AttributeId="mode" Value="emergency"/></Target></Rule>
+    </Policy>
 
-    <!-- PUBLIC & SHARED (10 Rules) -->
-    <PolicySet PolicySetId="Public-Cluster" PolicyCombiningAlgId="permit-overrides">
-        <Policy PolicyId="Marketing-Assets" RuleCombiningAlgId="permit-overrides">
-            <Rule RuleId="R21-Marketer-Upload" Effect="Permit"><Target><Match AttributeId="role" Value="marketer"/></Target></Rule>
-            <Rule RuleId="R22-Agency-Download" Effect="Permit"><Target><Match AttributeId="role" Value="agency"/></Target></Rule>
-            <Rule RuleId="R23-Public-View" Effect="Permit"><Target><Match AttributeId="action" Value="view"/></Target></Rule>
-            <Rule RuleId="R24-Deny-Copyright-Infringe" Effect="Deny"><Condition><AttributeValue>copyrighted</AttributeValue></Condition></Rule>
-            <Rule RuleId="R25-Archive-Access" Effect="Permit"><Target><Match AttributeId="action" Value="archive"/></Target></Rule>
-        </Policy>
-        <Policy PolicyId="General-Shared" RuleCombiningAlgId="deny-overrides">
-            <Rule RuleId="R26-All-Read-Shared" Effect="Permit"><Target><Match AttributeId="zone" Value="shared"/></Target></Rule>
-            <Rule RuleId="R27-Deny-Virus-Scan-Fail" Effect="Deny"><Condition><AttributeValue>unscanned</AttributeValue></Condition></Rule>
-            <Rule RuleId="R28-Quota-Enforce" Effect="Deny"><Condition><AttributeValue>over-quota</AttributeValue></Condition></Rule>
-            <Rule RuleId="R29-Maintenance-Window" Effect="Deny"><Condition><AttributeValue>maintenance</AttributeValue></Condition></Rule>
-            <Rule RuleId="R30-Fallback-Permit" Effect="Permit"/>
-        </Policy>
-    </PolicySet>
+    <!-- Policy 3: Public (10 Rules) -->
+    <Policy PolicyId="Public-Shared-Policy" RuleCombiningAlgId="permit-overrides">
+        <Rule RuleId="R21" Effect="Permit"><Target><Match AttributeId="role" Value="marketer"/></Target></Rule>
+        <Rule RuleId="R22" Effect="Permit"><Target><Match AttributeId="role" Value="agency"/></Target></Rule>
+        <Rule RuleId="R23" Effect="Permit"><Target><Match AttributeId="action" Value="view"/></Target></Rule>
+        <Rule RuleId="R24" Effect="Deny"><Condition><AttributeValue>copyrighted</AttributeValue></Condition></Rule>
+        <Rule RuleId="R25" Effect="Permit"><Target><Match AttributeId="action" Value="archive"/></Target></Rule>
+        <Rule RuleId="R26" Effect="Permit"><Target><Match AttributeId="zone" Value="shared"/></Target></Rule>
+        <Rule RuleId="R27" Effect="Deny"><Condition><AttributeValue>unscanned</AttributeValue></Condition></Rule>
+        <Rule RuleId="R28" Effect="Deny"><Condition><AttributeValue>over-quota</AttributeValue></Condition></Rule>
+        <Rule RuleId="R29" Effect="Deny"><Condition><AttributeValue>maintenance</AttributeValue></Condition></Rule>
+        <Rule RuleId="R30" Effect="Permit"><Description>Fallback</Description></Rule>
+    </Policy>
 </PolicySet>
