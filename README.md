@@ -2,76 +2,76 @@ XACML EXG Analyzer - v5.9 Final Stability
 
 A Graph-Based Framework for Explainable Decision Analysis in XACML Access Control Policies
 
-Công cụ này là một trình phân tích chính sách truy cập dựa trên đồ thị, được thiết kế để giải quyết bài toán minh bạch (transparency) trong các hệ thống điều khiển truy cập dựa trên thuộc tính (ABAC) sử dụng chuẩn XACML 3.0. Dự án được xây dựng dựa trên khung lý thuyết của bài báo khoa học nghiên cứu về đồ thị giải thích quyết định (EXG).
+This tool is a graph-based access policy analyzer designed to address the transparency challenge in Attribute-Based Access Control (ABAC) systems utilizing the XACML 3.0 standard. The project is built upon the theoretical framework of the research paper regarding Evaluation Explanation Graphs (EXG).
 
-🚀 Tính năng cốt lõi (Core Features)
+🚀 Core Features
 
-Policy Parsing & Hierarchy Visualization: Tự động đọc và phân tích các cấu trúc chính sách XACML phức tạp bao gồm PolicySet, Policy, và Rule. Hiển thị cấu trúc dưới dạng cây logic trực quan.
+Policy Parsing & Hierarchy Visualization: Automatically reads and analyzes complex XACML policy structures including PolicySet, Policy, and Rule. Displays the structure as an intuitive logic tree.
 
-EXG Construction (Algorithm 1): Xây dựng đồ thị Evaluation Explanation Graph (EXG) đệ quy, phản ánh chính xác sự phụ thuộc và cơ chế lan truyền quyết định của chính sách.
+EXG Construction (Algorithm 1): Recursively builds the Evaluation Explanation Graph (EXG), accurately reflecting policy dependencies and decision propagation mechanisms.
 
-Backward Traversal Explanation (Algorithm 2): Duyệt ngược đồ thị từ kết quả cuối cùng để xác định đường dẫn nguyên nhân (Explanation Path), chỉ ra Rule chủ đạo (Dominant Rule) gây ra quyết định.
+Backward Traversal Explanation (Algorithm 2): Traverses the graph backward from the final result to determine the causal path (Explanation Path), identifying the Dominant Rule responsible for the decision.
 
 High-Definition Visualizer:
 
-Zoom & Pan: Khả năng kéo trượt và phóng to/thu nhỏ linh hoạt.
+Zoom & Pan: Flexible drag-and-drop and zoom-in/out capabilities.
 
-Precision Scaling: Khung Node tự động ôm khít nội dung chữ, đảm bảo thẩm mỹ cho các báo cáo nghiên cứu.
+Precision Scaling: Node frames automatically fit the text content, ensuring high aesthetic quality for research reports.
 
-Integrated Status Tags: Hiển thị kết quả Permit, Deny, và NotApplicable ngay trên đồ thị với độ tương phản cao.
+Integrated Status Tags: Displays Permit, Deny, and NotApplicable results directly on the graph with high contrast.
 
-Experimental Data Export: Lưu trữ kết quả phân tích dưới dạng file .json bao gồm thời gian thực thi (latency), số lượng node và kết quả quyết định để phục vụ thống kê thực nghiệm.
+Experimental Data Export: Saves analysis results as .json files, including execution time (latency), node count, and decision outcomes for experimental statistics.
 
-🔬 Cơ sở thuật toán (Theoretical Background)
+🔬 Theoretical Background
 
-Công cụ cài đặt hoàn chỉnh hai thuật toán chính từ nghiên cứu:
+The tool implements two primary algorithms from the research:
 
-Algorithm 1 (EXG Construction): Duyệt đệ quy qua các phần tử chính sách, thiết lập các cạnh (edges) dựa trên quan hệ chứa đựng (containment) và thuật toán kết hợp (combining algorithms).
+Algorithm 1 (EXG Construction): Recursively traverses policy elements, establishing edges based on containment relationships and combining algorithms.
 
-Algorithm 2 (Explanation Extraction): Sau khi có kết quả từ PDP, engine thực hiện duyệt ngược (backward traversal) từ node gốc để lọc ra các nhánh "active" đóng góp vào quyết định cuối cùng.
+Algorithm 2 (Explanation Extraction): After obtaining the result from the PDP (Policy Decision Point), the engine performs a backward traversal from the root node to filter out "active" branches contributing to the final decision.
 
-🛠️ Hướng dẫn sử dụng (How to Use)
+🛠️ How to Use
 
-Khởi động: Mở file analyzer.html bằng bất kỳ trình duyệt hiện đại nào (Chrome, Edge, Firefox).
+Launch: Open the analyzer.html file in any modern web browser (Chrome, Edge, Firefox).
 
-Bước 1 - Import XACML: Nhấn nút "1. Import" để tải lên file chính sách XACML (.xml). Cấu trúc sẽ hiện lên ở cột Structure bên trái.
+Step 1 - Import XACML: Click the "1. Import" button to upload your XACML policy file (.xml). The structure will appear in the Structure column on the left.
 
-Bước 2 - Cấu hình Request: Nhập các thuộc tính truy vấn (Subject, Resource, Action,...) vào bảng Context Request.
+Step 2 - Configure Request: Enter the query attributes (Subject, Resource, Action, etc.) into the Context Request panel.
 
-Bước 3 - Phân tích: Nhấn nút "2. Analyze". Đồ thị EXG sẽ được render tự động ở cột giữa.
+Step 3 - Analyze: Click the "2. Analyze" button. The EXG graph will be automatically rendered in the center column.
 
-Bước 4 - Xuất dữ liệu: Nhấn "3. Export Data" để lưu kết quả thực nghiệm về máy tính.
+Step 4 - Export Data: Click "3. Export Data" to save the experimental results to your computer.
 
-Chế độ Fullscreen: Nhấn nút "Fullscreen" để mở rộng đồ thị ra toàn màn hình, sử dụng nút "Auto-Fit" để căn chỉnh sơ đồ vừa khít khung nhìn.
+Fullscreen Mode: Click the "Fullscreen" button to expand the graph to full screen, and use the "Auto-Fit" button to align the diagram perfectly within the viewport.
 
-📁 Cấu trúc dữ liệu Export (JSON Data Structure)
+📁 JSON Data Structure (Export)
 
-Dữ liệu xuất ra được thiết kế để khớp với các bảng thống kê thực nghiệm (ví dụ: Table 2 trong bài báo):
+The exported data is designed to align with experimental statistics tables (e.g., Table 2 in the paper):
 
 {
-  "dataset": "Tên bộ quy tắc",
+  "dataset": "Name of the policy set",
   "outcome": "Permit / Deny / NotApplicable",
-  "latency": "Thời gian xử lý (ms)",
-  "nodes": "Tổng số node trong EXG",
-  "dominant_rule": "ID của Rule gây ra quyết định",
-  "timestamp": "Thời gian thực hiện"
+  "latency": "Processing time (ms)",
+  "nodes": "Total nodes in the EXG",
+  "dominant_rule": "ID of the rule causing the decision",
+  "timestamp": "Execution time"
 }
 
 
-💻 Công nghệ sử dụng (Tech Stack)
+💻 Tech Stack
 
-Tailwind CSS: Giao diện người dùng hiện đại, đáp ứng tốt trên các kích thước màn hình.
+Tailwind CSS: Modern UI, responsive across various screen sizes.
 
-Mermaid.js (v11.12.2): Thư viện render đồ thị mạnh mẽ, hỗ trợ Flowchart phức tạp.
+Mermaid.js (v11.12.2): Powerful graph rendering library supporting complex flowcharts.
 
-Native DOM Parser: Phân tích XML trực tiếp trên trình duyệt mà không cần Server-side.
+Native DOM Parser: Analyzes XML directly in the browser without requiring server-side processing.
 
-JavaScript (ES6+): Xử lý thuật toán duyệt đồ thị và logic lan truyền quyết định.
+JavaScript (ES6+): Handles graph traversal algorithms and decision propagation logic.
 
-📌 Lưu ý cho nghiên cứu viên
+📌 Notes for Researchers
 
-Để chụp ảnh sơ đồ rõ nhất cho bài báo, hãy sử dụng chế độ Fullscreen và phóng to vào các nhánh Decision Path (được đánh dấu viền đậm).
+To capture the clearest diagrams for your paper, use Fullscreen mode and zoom into the Decision Path branches (marked with thick borders).
 
-Chức năng Reset ở bảng thuộc tính giúp xóa nhanh các giá trị cũ để bắt đầu một kịch bản truy vấn mới.
+The Reset function in the attributes panel helps quickly clear old values to start a new query scenario.
 
-Các file Dataset mẫu (FMS, HACS, SIS) đi kèm đã được tối ưu hóa để hiển thị độ sâu và sự phức tạp của đồ thị EXG.
+The provided sample datasets (FMS, HACS, SIS) are optimized to showcase the depth and complexity of the EXG graph.
